@@ -51,7 +51,7 @@
 
                         @elseif($borrow->status == 'returned')
                         <span class="bg-emerald-100 text-emerald-700 px-4 sm:px-6 py-2 rounded-full text-[10px] sm:text-xs font-bold uppercase border border-emerald-200">
-                            ✔ {{ __('borrow.status.returned') }}
+                            ✔ {{ __('borrowed.status.returned') }}
                         </span>
                         @endif
 

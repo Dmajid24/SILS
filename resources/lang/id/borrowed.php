@@ -1,12 +1,8 @@
 <?php
 
 return [
-    // ... (data yang sudah kamu punya tetap di sini)
     'my_borrowed_title' => 'Buku Pinjaman Saya',
     'my_borrowed_subtitle' => 'Buku yang sedang Anda pinjam saat ini',
-    // ... 
-
-    // Tambahkan ini untuk halaman Detail/Admin agar tidak nabrak
     'detail_subtitle_admin' => 'Informasi transaksi & data peminjam',
     'book_info' => 'Informasi Buku',
     'borrower' => 'Peminjam',
@@ -14,6 +10,14 @@ return [
     'requested' => 'Diajukan',
     'due' => 'Tenggat',
     'returned' => 'Dikembalikan',
+    'status_1'=>'Status',
+
+    'status' => [
+        'rejected'=>'Ditolak',
+        'requested' => 'Diajukan',
+        'borrowed' => 'Dipinjam',
+        'returned' => 'Dikembalikan',
+    ],
     
     'admin_action' => [
         'approve' => 'Setujui',

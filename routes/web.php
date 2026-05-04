@@ -207,8 +207,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/reject/{borrowing}', [BorrowingController::class,'reject'])
         ->name('borrowed.reject');
 
-    Route::post('/return/{borrowing}', [BorrowingController::class,'return'])
-        ->name('borrowed.return');
+    Route::post('/returned/{borrowing}', [BorrowingController::class,'return'])
+        ->name('borrowed.returned');
 
     Route::post('/borrowed/{borrowing}', [BorrowingController::class,'markBorrowed'])
         ->name('borrowed.markBorrowed');

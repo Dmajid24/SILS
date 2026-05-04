@@ -48,15 +48,16 @@
                 <p class="font-semibold">{{ $borrowing->created_at->format('d M Y') }}</p>
             </div>
             <div>
-                <p class="text-gray-400">{{ __('borrowed.status_requested') }}</p>
+                <p class="text-gray-400">{{ __('borrowed.status_1') }}</p>
                 <span class="px-3 py-1 rounded-full text-xs font-semibold
                     @if($borrowing->status=='requested') bg-yellow-100 text-yellow-700
                     @elseif($borrowing->status=='approved') bg-blue-100 text-blue-700
+                    @elseif($borrowing->status=='rejected') bg-red-100 text-red-700
                     @elseif($borrowing->status=='borrowed') bg-green-100 text-green-700
                     @elseif($borrowing->status=='returned') bg-gray-200 text-gray-700
                     @else bg-red-100 text-red-600
                     @endif">
-                    {{ __('borrowing.status.'.$borrowing->status) }}
+                    {{ __('borrowed.status.'.$borrowing->status) }}
                 </span>
             </div>
             <div>

@@ -16,10 +16,14 @@ return [
     'no_history' => 'No borrowing history yet.',
     'detail_title' => 'Borrowing Detail',
     'back' => '← Back',
+    'status_1'=>'Status',
+
     'status' => [
-        'requested' => 'Pending',
+        'requested' => 'Requested',
         'borrowed' => 'Borrowed',
-        'returned' => 'Returned',
+        'returned' => 'Returned',   
+        'rejected' => 'Rejected',
+        'approved' => 'Approved'
     ],
     'info' => [
         'borrow_date' => 'Borrow Date',
@@ -45,6 +49,8 @@ return [
     'requested' => 'Requested',
     'due' => 'Due Date',
     'returned' => 'Returned',
+
+
     'admin_action' => [
         'approve' => 'Approve',
         'reject' => 'Reject',
