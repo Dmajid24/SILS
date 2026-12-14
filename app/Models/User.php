@@ -25,6 +25,7 @@ class User extends Authenticatable
         'role',
         'email',
         'phone',
+        'photo',
         'password'
     ];
 
@@ -68,4 +69,5 @@ class User extends Authenticatable
     {
         $this->notify(new CustomResetPasswordNotification($token));
     }
+
 }

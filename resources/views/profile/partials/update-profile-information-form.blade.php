@@ -16,10 +16,71 @@
     </form>
 
     {{-- MAIN FORM --}}
-    <form method="post" action="{{ route('profile.update') }}" class="space-y-6">
+    <form method="post"
+      action="{{ route('profile.update') }}"
+      enctype="multipart/form-data"
+      class="space-y-6">
         @csrf
         @method('patch')
-
+        
+        
+    {{-- PHOTO --}}
+    
+    <div>
+    
+        <x-input-label
+            for="photo"
+            :value="__('Profile Photo')" />
+    
+        <div class="mt-3 flex items-center gap-5">
+    
+            @if($user->photo)
+    
+                <img
+                    id="previewPhoto"
+                    src="{{ asset('storage/'.$user->photo) }}"
+                    class="w-24 h-24 rounded-full object-cover border shadow">
+    
+            @else
+    
+                <img
+                    id="previewPhoto"
+                    src="https://placehold.co/120x120/e5e7eb/6b7280?text=Photo"
+                    class="w-24 h-24 rounded-full object-cover border shadow">
+    
+            @endif
+    
+            <div>
+    
+                <label
+                    for="photo"
+                    class="cursor-pointer px-5 py-3 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 transition">
+    
+                    Change Photo
+    
+                </label>
+    
+                <input
+                    id="photo"
+                    type="file"
+                    name="photo"
+                    class="hidden"
+                    accept="image/*"
+                    onchange="previewProfile(event)">
+    
+                <p class="text-xs text-gray-500 mt-2">
+                    JPG, JPEG, PNG (Max 2MB)
+                </p>
+    
+            </div>
+    
+        </div>
+    
+        <x-input-error
+            class="mt-2"
+            :messages="$errors->get('photo')" />
+    
+    </div>
         {{-- FIRST NAME --}}
         <div>
             <x-input-label for="first_name" :value="__('profile.first_name')" />
@@ -123,4 +184,25 @@
             @endif
         </div>
     </form>
+    <script>
+
+        function previewProfile(event){
+        
+            const file = event.target.files[0];
+        
+            if(!file) return;
+        
+            const reader = new FileReader();
+        
+            reader.onload = function(e){
+        
+                document.getElementById('previewPhoto').src = e.target.result;
+        
+            }
+        
+            reader.readAsDataURL(file);
+        
+        }
+
+    </script>
 </section>

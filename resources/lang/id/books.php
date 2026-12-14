@@ -61,5 +61,19 @@ return [
     'no_comment' => 'Tidak ada komentar.',
     'no_reviews' => 'Belum ada ulasan 😢',
     'by' => 'oleh',
+    
+    // manage review
+    'title_review'=> '🔨 Kelola Ulasan',
+    'review_subtitle' => 'Kelola ulasan pengguna dan pantau kualitas feedback.',
+    'reviews_count' => 'Ulasan',
+    
+    'average_rating' => 'Rata-rata Rating',
+    'low_ratings' => 'Rating Rendah',
+    'five_star_reviews' => 'Ulasan 5 Bintang',
+    
+    'delete_review_confirm' => 'Hapus ulasan ini?',
+    'delete' => 'Hapus',
+    
+    'no_reviews' => 'Belum ada ulasan.',
 
 ];

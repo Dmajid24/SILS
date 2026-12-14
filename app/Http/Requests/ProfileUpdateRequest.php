@@ -13,11 +13,13 @@ class ProfileUpdateRequest extends FormRequest
      *
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
      */
-    public function rules(): array
+   public function rules(): array
     {
         return [
             'first_name' => ['required', 'string', 'max:255'],
+    
             'last_name'  => ['nullable', 'string', 'max:255'],
+    
             'email' => [
                 'required',
                 'string',
@@ -26,7 +28,19 @@ class ProfileUpdateRequest extends FormRequest
                 'max:255',
                 Rule::unique(User::class)->ignore($this->user()->id),
             ],
-            'phone'=> ['nullable', 'string', 'max:20'],
+    
+            'phone' => [
+                'nullable',
+                'string',
+                'max:20',
+            ],
+    
+            'photo' => [
+                'nullable',
+                'image',
+                'mimes:jpg,jpeg,png',
+                'max:2048',
+            ],
         ];
     }
 }

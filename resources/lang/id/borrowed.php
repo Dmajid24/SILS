@@ -3,20 +3,40 @@
 return [
     'my_borrowed_title' => 'Buku Pinjaman Saya',
     'my_borrowed_subtitle' => 'Buku yang sedang Anda pinjam saat ini',
+    'view_history' => 'Lihat Riwayat',
     'detail_subtitle_admin' => 'Informasi transaksi & data peminjam',
     'book_info' => 'Informasi Buku',
+    'no_active_borrow' => 'Tidak ada Pinjaman Berlangsung.',
+    'history_title' => 'Riwayat Peminjaman',
+    'history_subtitle' => 'Buku yang sudah Anda kembalikan',
+    'no_history' => 'Tidak ada Riwayat Pinjaman.',
+    'back_to_borrowed' => 'Kembali ke Pinjaman',
     'borrower' => 'Peminjam',
     'transaction' => 'Transaksi',
     'requested' => 'Diajukan',
     'due' => 'Tenggat',
     'returned' => 'Dikembalikan',
     'status_1'=>'Status',
-
+    'detail_title'=>'Detail Peminjaman',
+    'back' => '← Kembali',
+    'by'=>'oleh',
+    'info' => [
+        'borrow_date' => 'Tanggal Peminjaman',
+        'return_date' => 'Tanggal Pengembalian',
+        'timeline' => 'Jadwal Peminjaman',
+        'request_sent' => 'Permintaan Dikirim',
+        'book_taken' => 'Buku Diambil',
+        'book_returned' =>'Buku Dikembalikan',
+    ],
+    
     'status' => [
         'rejected'=>'Ditolak',
         'requested' => 'Diajukan',
         'borrowed' => 'Dipinjam',
         'returned' => 'Dikembalikan',
+        'Late' => 'Telat Dikembalikan',
+        'cancelled' => 'Dibatalkan'
+        
     ],
     
     'admin_action' => [

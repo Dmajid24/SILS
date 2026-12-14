@@ -14,9 +14,19 @@
             {{-- LEFT --}}
             <div class="flex items-center gap-5">
                 {{-- AVATAR --}}
-                <div class="w-20 h-20 rounded-2xl bg-white text-indigo-600 flex items-center justify-center text-3xl font-bold shadow-lg">
-                    {{ strtoupper(substr(auth()->user()->first_name ?? auth()->user()->name, 0, 1)) }}
-                </div>
+                @if(auth()->user()->photo)
+
+                    <img
+                        src="{{ asset('storage/'.auth()->user()->photo) }}"
+                        class="w-24 h-24 rounded-2xl object-cover border-4 border-white shadow-lg">
+                    
+                    @else
+                    
+                    <div class="w-24 h-24 rounded-2xl bg-white text-indigo-600 flex items-center justify-center text-3xl font-bold shadow-lg">
+                        {{ strtoupper(substr(auth()->user()->first_name,0,1)) }}
+                    </div>
+                
+                @endif
 
                 {{-- INFO --}}
                 <div>
@@ -46,9 +56,6 @@
 
             {{-- RIGHT: Member info & Back Button --}}
             <div class="flex flex-col items-end gap-4">
-                <a href="{{ url()->previous() }}" class="px-4 py-2 bg-white/20 hover:bg-white/30 backdrop-blur-md rounded-xl text-xs font-semibold transition">
-                    ← {{ __('profile.cancel') }}
-                </a>
                 <div class="text-sm text-white/80 text-right">
                     <p>{{ __('profile.member_since') }}</p>
                     <p class="font-semibold">
@@ -60,24 +67,8 @@
         </div>
     </div>
 
-    {{-- ================= ALERT PHONE ================= --}}
-    @if(empty(auth()->user()->phone))
-    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 shadow-sm">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-            <div>
-                <h3 class="font-semibold text-amber-700">
-                    {{ __('profile.complete_phone') }}
-                </h3>
-                <p class="text-sm text-amber-600 mt-1">
-                    {{ __('profile.complete_phone_msg') }}
-                </p>
-            </div>
-            <div class="text-sm text-amber-700 font-medium">
-                {{ __('profile.required_borrowing') }} 📚
-            </div>
-        </div>
-    </div>
-    @endif
+
+
 
     {{-- ================= GRID CONTENT ================= --}}
     <div class="grid md:grid-cols-2 gap-8">

@@ -48,4 +48,8 @@ return [
         'staff' => 'Staff',
         'admin' => 'Admin',
     ],
+    'pageTitle' => [
+        'user'=> 'Users',
+        'request' => 'Registration Request'
+    ],
 ];

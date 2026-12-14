@@ -62,5 +62,19 @@ return [
     'no_comment' => 'No comment provided.',
     'no_reviews' => 'No reviews yet 😢',
     'by' => 'by',
+    
+    // manage review
+    'title_review'=> '🔨 Manage Reviews',
+    'review_subtitle' => 'Moderate user reviews and monitor feedback quality.',
+    'reviews_count' => 'Reviews',
+    
+    'average_rating' => 'Average Rating',
+    'low_ratings' => 'Low Ratings',
+    'five_star_reviews' => '5 Star Reviews',
+    
+    'delete_review_confirm' => 'Delete this review?',
+    'delete' => 'Delete',
+
+    'no_reviews' => 'No reviews yet.',
 
 ];

@@ -13,8 +13,45 @@ use App\Http\Controllers\ReviewController;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Schema;
 use App\Models\School;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Response;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Mail;
+
+Route::get('/test-email', function () {
+
+    Mail::raw('Ini email test dari Smart Integrated Library System', function ($message) {
+        $message->to('dafiqmahfuz6@gmail.com')
+                ->subject('SMTP Laravel Berhasil');
+    });
+
+    return 'Email berhasil dikirim';
+});
+
+Route::get('/test-auto-cancel', function () {
+
+    Artisan::call('library:auto-cancel');
+
+    return nl2br(Artisan::output());
+
+});
 
 
+Route::get('/test-late', function(){
+
+    Artisan::call('library:late-reminder');
+
+    return nl2br(Artisan::output());
+
+});
+
+Route::get('/test-reminder', function () {
+
+    Artisan::call('library:due-reminder');
+
+    return 'Reminder Sent';
+
+});
 /*
 |--------------------------------------------------------------------------
 | Public Route
@@ -24,6 +61,50 @@ use App\Models\School;
 Route::get('/', function () {
     $school = School::first();
     return view('welcome', compact('school'));
+});
+
+
+Route::get('/storage/{path}', function ($path) {
+    // Mencari file asli di dalam folder rahasia storage
+    $filePath = storage_path('app/public/' . $path);
+
+    // Jika file tidak ditemukan, langsung return error 404
+    if (!File::exists($filePath)) {
+        abort(404);
+    }
+
+    // Ambil isi file dan tipe gambarnya (png, jpg, dll)
+    $file = File::get($filePath);
+    $type = File::mimeType($filePath);
+
+    // Kirim file ke browser seolah-olah diakses langsung
+    $response = Response::make($file, 200);
+    $response->header("Content-Type", $type);
+
+    return $response;
+})->where('path', '.*');
+
+Route::get('/paksa-clear-cache', function() {
+    // 1. Bersihkan cache aplikasi bawaan Laravel secara native
+    $files = [
+        base_path('bootstrap/cache/config.php'),
+        base_path('bootstrap/cache/routes-v7.php'),
+        base_path('bootstrap/cache/services.php'),
+        base_path('bootstrap/cache/packages.php')
+    ];
+    
+    foreach ($files as $file) {
+        if (file_exists($file)) {
+            @unlink($file);
+        }
+    }
+
+    // 2. Bersihkan cache internal OPcache (Fitur caching PHP di server hosting)
+    if (function_exists('opcache_reset')) {
+        opcache_reset();
+    }
+
+    return "Seluruh cache file dan OPcache server berhasil dibersihkan! Silakan cek Dashboard.";
 });
 
 
@@ -51,13 +132,23 @@ Route::middleware('web')->get('/lang/{locale}', function ($locale) {
 
 Route::middleware('auth')->get('/dashboard', function () {
 
-    return match (auth()->user()->role) {
-        'admin'       => redirect()->route('admin.dashboard'),
-        'student',
-        'lecturer',
-        'staff'       => redirect()->route('user.dashboard'),
-        default       => abort(403),
-    };
+    if (auth()->user()->role == 'admin') {
+        return redirect()->route('admin.dashboard');
+    }
+
+    if (auth()->user()->role == 'student') {
+        return redirect()->route('user.dashboard');
+    }
+
+    if (auth()->user()->role == 'lecturer') {
+        return redirect()->route('user.dashboard');
+    }
+
+    if (auth()->user()->role == 'staff') {
+        return redirect()->route('user.dashboard');
+    }
+
+    abort(403);
 
 })->name('dashboard');
 
@@ -77,7 +168,16 @@ Route::middleware(['auth'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
+        
+        Route::get('/registration-requests/{registrationRequest}', [AdminController::class, 'showRegistrationRequest'])
+            ->name('users.registration.show');
 
+        Route::post('/registration-requests/{registrationRequest}/approve', [AdminController::class, 'approve'])
+            ->name('users.registration.approve');
+    
+        Route::post('/registration-requests/{registrationRequest}/reject', [AdminController::class, 'rejectRegistration'])
+            ->name('users.registration.reject');
+        
         Route::get('/dashboard', [DashboardController::class,'index'])
             ->name('dashboard');
 
@@ -174,7 +274,6 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class,'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class,'destroy'])->name('profile.destroy');
 
-
     /*
     | Books
     */
@@ -186,7 +285,7 @@ Route::middleware('auth')->group(function () {
     | Borrowing System
     */
     Route::post('/borrow/{book}', [BorrowingController::class,'requestUser'])
-        ->middleware(['auth','phone.filled'])
+        ->middleware(['auth'])
         ->name('request.borrow');
 
     Route::delete('/borrow/{borrow}/cancel', [BorrowingController::class,'cancel'])
@@ -234,6 +333,7 @@ Route::middleware('auth')->group(function () {
 
     Route::delete('/information/{id}', [InformationController::class,'destroy'])
         ->name('information.destroy');
+
 
 });
 

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Str;
 use App\Models\User;
@@ -11,9 +12,12 @@ use App\Models\School;
 use App\Models\StudentProfile;
 use App\Models\LecturerProfile;
 use App\Models\StaffProfile;
-use App\Models\borrowings;
+use App\Models\Borrowings;
 use Illuminate\Support\Facades\Auth;
-
+use App\Models\RegistrationRequest;
+use App\Mail\RegistrationRejectedMail;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\RegistrationApprovedMail;
 
 class adminController extends Controller
 {
@@ -35,18 +39,52 @@ class adminController extends Controller
 
     public function indexUser(Request $request)
     {
-
+        $tab = $request->get('tab', 'users');
+        
+        
+    
         $users = User::query()
-            ->when($request->search,function($q) use($request){
-                $q->where('first_name','like','%'.$request->search.'%')
-                  ->orWhere('last_name','like','%'.$request->search.'%')
-                  ->orWhere('email','like','%'.$request->search.'%');
+            ->when($request->search, function ($q) use ($request) {
+                $q->where(function ($query) use ($request) {
+                    $query->where('first_name', 'like', '%' . $request->search . '%')
+                        ->orWhere('last_name', 'like', '%' . $request->search . '%')
+                        ->orWhere('email', 'like', '%' . $request->search . '%');
+                });
             })
-            ->where('school_id',Auth::user()->school_id )
-            ->paginate(10);
-
-        return view('admin.users.index',compact('users'));
+            ->where('school_id', Auth::user()->school_id)
+            ->paginate(10, ['*'], 'users_page');
+    
+       $registrationRequests = RegistrationRequest::query()
+            ->when($request->search, function ($q) use ($request) {
+        
+                $q->where(function ($query) use ($request) {
+        
+                    $query->where('first_name', 'like', '%' . $request->search . '%')
+                          ->orWhere('last_name', 'like', '%' . $request->search . '%')
+                          ->orWhere('email', 'like', '%' . $request->search . '%')
+                          ->orWhere('nim', 'like', '%' . $request->search . '%')
+                          ->orWhere('nip', 'like', '%' . $request->search . '%')
+                          ->orWhere('employee_id', 'like', '%' . $request->search . '%');
+        
+                });
+        
+            })
+            ->where('school_id', Auth::user()->school_id)
+            ->where('status', 'pending')
+            ->latest()
+            ->paginate(10, ['*'], 'requests_page');
+    
+        $pendingCount = RegistrationRequest::where('status', 'pending')->count();
+    
+        return view('admin.users.index', compact(
+            'users',
+            'registrationRequests',
+            'pendingCount',
+            'tab'
+        ));
     }
+    
+    
 
     public function createUser(){
 
@@ -66,6 +104,7 @@ class adminController extends Controller
         $request->validate([
 
             // ===== USER =====
+            'photo'      => ['nullable','image','mimes:jpg,jpeg,png','max:2048'],
             'first_name' => ['required','string','max:100'],
             'last_name'  => ['nullable','string','max:100'],
             'email'      => ['required','email','max:255','unique:users,email'],
@@ -79,10 +118,10 @@ class adminController extends Controller
                 'nullable',
                 'string',
                 'max:20',
-                Rule::unique('student_profiles')
-                    ->where(fn ($q) =>
-                        $q->where('school_id', $schoolId)
-                    )
+               Rule::unique('student_profiles')
+                ->where(function ($q) use ($schoolId) {
+                    $q->where('school_id', $schoolId);
+                })
             ],
 
             'major'   => Rule::requiredIf($request->role === 'student'),
@@ -94,9 +133,9 @@ class adminController extends Controller
                 'nullable',
                 'string',
                 Rule::unique('lecturer_profiles')
-                    ->where(fn ($q) =>
-                        $q->where('school_id', $schoolId)
-                    )
+                    ->where(function ($q) use ($schoolId) {
+                        $q->where('school_id', $schoolId);
+                    })
             ],
 
             'degree'     => Rule::requiredIf($request->role === 'lecturer'),
@@ -108,9 +147,9 @@ class adminController extends Controller
                 'nullable',
                 'string',
                 Rule::unique('staff_profiles')
-                    ->where(fn ($q) =>
-                        $q->where('school_id', $schoolId)
-                    )
+                     ->where(function ($q) use ($schoolId) {
+                        $q->where('school_id', $schoolId);
+                    })
             ],
 
             'job_position' => Rule::requiredIf($request->role === 'staff'),
@@ -125,7 +164,11 @@ class adminController extends Controller
         */
 
         DB::transaction(function () use ($request, $schoolId) {
+        $photo = null;
 
+        if ($request->hasFile('photo')) {
+            $photo = $request->file('photo')->store('users', 'public');
+        }
             /*
             |--------------------------------------------------
             | CREATE USER
@@ -133,6 +176,7 @@ class adminController extends Controller
             */
             $user = User::create([
                 'school_id' => $schoolId,
+                'photo'     => $photo,
                 'first_name'=> $request->first_name,
                 'last_name' => $request->last_name,
                 'email'     => $request->email,
@@ -210,19 +254,29 @@ class adminController extends Controller
 
     public function updateUser(Request $request, User $user)
     {
-
-       $data = $request->validate([
-        'first_name'=>'required',
-        'last_name'=>'required',
-        'email'=>'required|email',
-        'role'=>'required'
-    ]);
-
-    $user->update($data);
-
-    return redirect()
-        ->route('admin.users.index')
-        ->with('success','User updated');
+        
+        $data = $request->validate([
+            'first_name' => 'required',
+            'last_name'  => 'required',
+            'email'      => 'required|email',
+            'role'       => 'required',
+            'photo'      => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+        ]);
+    
+        if ($request->hasFile('photo')) {
+    
+            if ($user->photo && Storage::disk('public')->exists($user->photo)) {
+                Storage::disk('public')->delete($user->photo);
+            }
+    
+            $data['photo'] = $request->file('photo')->store('users', 'public');
+        }
+    
+        $user->update($data);
+    
+        return redirect()
+            ->route('admin.users.index')
+            ->with('success', 'User updated');
     }
 
     public function destroyUser(User $user)
@@ -371,133 +425,312 @@ public function showPreview()
 
     return view('admin.users.preview.preview', compact('rows', 'role'));
 }
-public function importConfirm()
-{
-    $rows = session('import_rows', []);
-    $role = session('import_role');
-
-    $success = 0;
-
-    foreach($rows as $row){
-
-        if($row['status'] == 'Duplicate'){
-            continue;
-        }
-
-        $raw = $row['data'];
-
-        $id = $raw[0];
-        $name = $raw[1];
-
-        $split = explode(' ', $name);
-        $first = $split[0];
-        $last = count($split) > 1 ? implode(' ', array_slice($split,1)) : null;
-
-        $user = User::create([
-            'id' => Str::uuid(),
-            'school_id' => auth()->user()->school_id,
-            'first_name' => $first,
-            'last_name' => $last,
-            'email' => $id.'@AL-IRSYAD.co.id',
-            'password' => Hash::make($id),
-            'role' => $role,
-        ]);
-
-        $success++;
-    }
-
-    session()->forget(['import_rows','import_role']);
-
-    return redirect()
-        ->route('admin.users.index')
-        ->with('success','Imported '.$success.' users successfully');
-}
-    public function importUser(Request $request){
-        $request->validate([
-        'file' => 'required|mimes:csv,txt',
-        'role' => 'required'
-    ]);
-
-    $role = $request->role;
-
-    $file = fopen($request->file('file'), 'r');
-    fgetcsv($file);
-
-    $success = 0;
-    $failed = 0;
-    $errors = [];
-
-    while (($row = fgetcsv($file, 1000, ",")) !== false) {
-
-        $idNumber = trim($row[0]);
-        $name = trim($row[1]);
-
-        $email = $idNumber . '@AL-IRSYAD.co.id';
-
-        if(User::where('email',$email)->exists()){
-            $failed++;
-            $errors[] = "$idNumber skipped (already exists)";
-            continue;
-        }
-
-        $split = explode(' ', $name);
-        $first = $split[0];
-        $last = count($split) > 1 ? implode(' ', array_slice($split,1)) : null;
-
-        $user = User::create([
-            'id' => Str::uuid(),
-            'school_id' => auth()->user()->school_id,
-            'first_name' => $first,
-            'last_name' => $last,
-            'email' => $email,
-            'password' => Hash::make($idNumber),
-            'role' => $role,
-        ]);
-
-        if($role == 'student'){
-
-            StudentProfile::create([
-                'user_id' => $user->id,
-                'nim' => $row[0],
-                'major' => $row[2],
-                'faculty' => $row[3],
-            ]);
-
-        }
-
-        if($role == 'lecturer'){
-
-            LectureProfile::create([
-                'user_id' => $user->id,
-                'nip' => $row[0],
-                'degree' => $row[2],
-                'department' => $row[3],
-            ]);
-
-        }
-
-        if($role == 'staff'){
-
-            StaffProfile::create([
-                'user_id' => $user->id,
-                'employee_id' => $row[0],
-                'job_position' => $row[2],
-                'staff_department' => $row[3],
-            ]);
-
-        }
-
-        $success++;
-    }
-
-    fclose($file);
-
-    return back()->with([
-        'success_count' => $success,
-        'failed_count' => $failed,
-        'import_errors' => $errors
-    ]);
-    }
-
+    public function importConfirm()
+    {
+        $rows = session('import_rows', []);
+        $role = session('import_role');
     
+        $success = 0;
+    
+        foreach($rows as $row){
+    
+            if($row['status'] == 'Duplicate'){
+                continue;
+            }
+    
+            $raw = $row['data'];
+    
+            $id = $raw[0];
+            $name = $raw[1];
+    
+            $split = explode(' ', $name);
+            $first = $split[0];
+            $last = count($split) > 1 ? implode(' ', array_slice($split,1)) : null;
+    
+            $user = User::create([
+                'id' => Str::uuid(),
+                'school_id' => auth()->user()->school_id,
+                'first_name' => $first,
+                'last_name' => $last,
+                'email' => $id.'@AL-IRSYAD.co.id',
+                'password' => Hash::make($id),
+                'role' => $role,
+            ]);
+    
+            $success++;
+        }
+    
+        session()->forget(['import_rows','import_role']);
+    
+        return redirect()
+            ->route('admin.users.index')
+            ->with('success','Imported '.$success.' users successfully');
+    }
+        public function importUser(Request $request){
+            $request->validate([
+            'file' => 'required|mimes:csv,txt',
+            'role' => 'required'
+        ]);
+    
+        $role = $request->role;
+    
+        $file = fopen($request->file('file'), 'r');
+        fgetcsv($file);
+    
+        $success = 0;
+        $failed = 0;
+        $errors = [];
+    
+        while (($row = fgetcsv($file, 1000, ",")) !== false) {
+    
+            $idNumber = trim($row[0]);
+            $name = trim($row[1]);
+    
+            $email = $idNumber . '@AL-IRSYAD.co.id';
+    
+            if(User::where('email',$email)->exists()){
+                $failed++;
+                $errors[] = "$idNumber skipped (already exists)";
+                continue;
+            }
+    
+            $split = explode(' ', $name);
+            $first = $split[0];
+            $last = count($split) > 1 ? implode(' ', array_slice($split,1)) : null;
+    
+            $user = User::create([
+                'id' => Str::uuid(),
+                'school_id' => auth()->user()->school_id,
+                'first_name' => $first,
+                'last_name' => $last,
+                'email' => $email,
+                'password' => Hash::make($idNumber),
+                'role' => $role,
+            ]);
+    
+            if($role == 'student'){
+    
+                StudentProfile::create([
+                    'user_id' => $user->id,
+                    'nim' => $row[0],
+                    'major' => $row[2],
+                    'faculty' => $row[3],
+                ]);
+    
+            }
+    
+            if($role == 'lecturer'){
+    
+                LectureProfile::create([
+                    'user_id' => $user->id,
+                    'nip' => $row[0],
+                    'degree' => $row[2],
+                    'department' => $row[3],
+                ]);
+    
+            }
+    
+            if($role == 'staff'){
+    
+                StaffProfile::create([
+                    'user_id' => $user->id,
+                    'employee_id' => $row[0],
+                    'job_position' => $row[2],
+                    'staff_department' => $row[3],
+                ]);
+    
+            }
+    
+            $success++;
+        }
+    
+        fclose($file);
+    
+        return back()->with([
+            'success_count' => $success,
+            'failed_count' => $failed,
+            'import_errors' => $errors
+        ]);
+    }
+    
+    public function showRegistrationRequest(RegistrationRequest $registrationRequest)
+    {
+        return view(
+            'admin.users.partial.registration-show',
+            compact('registrationRequest')
+        );
+    }
+
+    public function approve($id)
+    {
+        DB::beginTransaction();
+    
+        try {
+    
+            $registration = RegistrationRequest::findOrFail($id);
+    
+            /*
+            |--------------------------------------------------------------------------
+            | Prevent duplicate email
+            |--------------------------------------------------------------------------
+            */
+    
+    
+    
+            /*
+            |--------------------------------------------------------------------------
+            | Create User
+            |--------------------------------------------------------------------------
+            */
+    
+            $user = User::create([
+    
+                'school_id' => $registration->school_id,
+    
+                'first_name' => $registration->first_name,
+    
+                'last_name' => $registration->last_name,
+    
+                'role' => $registration->role,
+    
+                'email' => $registration->email,
+    
+                'phone' => null,
+    
+                'password' => $registration->password,
+    
+            ]);
+            
+            
+           
+    
+            /*
+            |--------------------------------------------------------------------------
+            | Create Role Profile
+            |--------------------------------------------------------------------------
+            */
+    
+            switch ($registration->role) {
+    
+                case 'student':
+    
+                    StudentProfile::create([
+    
+                        'user_id' => $user->id,
+    
+                        'school_id' => $registration->school_id,
+    
+                        'nim' => $registration->nim,
+    
+                        'major' => $registration->major,
+    
+                        'faculty' => $registration->faculty,
+    
+                    ]);
+    
+                break;
+    
+                case 'lecturer':
+    
+                    LecturerProfile::create([
+    
+                        'user_id' => $user->id,
+    
+                        'school_id' => $registration->school_id,
+    
+                        'nip' => $registration->nip,
+    
+                        'degree' => $registration->degree,
+    
+                        'department' => $registration->department,
+    
+                    ]);
+    
+                break;
+    
+                case 'staff':
+    
+                    StaffProfile::create([
+    
+                        'user_id' => $user->id,
+    
+                        'school_id' => $registration->school_id,
+    
+                        'employee_id' => $registration->employee_id,
+    
+                        'job_position' => $registration->job_position,
+    
+                        'department' => $registration->department,
+    
+                    ]);
+    
+                break;
+    
+            }
+    
+            /*
+            |--------------------------------------------------------------------------
+            | Update Registration
+            |--------------------------------------------------------------------------
+            */
+    
+            $registration->update([
+    
+                'status' => 'approved',
+    
+                'approved_by' => Auth::id(),
+    
+                'approved_at' => now(),
+    
+            ]);
+            Mail::to($user->email)
+                ->send(new RegistrationApprovedMail($user));
+            /*
+            |--------------------------------------------------------------------------
+            | Delete Registration
+            |--------------------------------------------------------------------------
+            */
+    
+            $registration->delete();
+    
+            DB::commit();
+    
+            return redirect()
+        ->route('admin.users.index', ['tab' => 'registrations'])
+        ->with('success', __('registration_requests.approved_success'));
+        
+        } catch (\Throwable $e) {
+    
+            DB::rollBack();
+    
+            return back()->with(
+                'error',
+                $e->getMessage()
+            );
+    
+        }
+    }
+    public function rejectRegistration(Request $request, $id)
+    {
+        $request->validate([
+            'reason' => ['required', 'string', 'max:1000'],
+        ]);
+    
+        $registration = RegistrationRequest::findOrFail($id);
+    
+        Mail::to($registration->email)
+            ->send(new RegistrationRejectedMail(
+                $registration,
+                $request->reason
+            ));
+    
+        $registration->delete();
+    
+        return redirect()
+            ->route('admin.users.index', ['tab' => 'registrations'])
+            ->with(
+                'success',
+                __('registration_requests.rejected_success')
+            );
+    }
 }

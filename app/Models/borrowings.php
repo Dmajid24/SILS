@@ -20,7 +20,9 @@ class borrowings extends Model
         'borrow_date',
         'due_date',
         'return_date',
-        'status'
+        'status',
+        'approved_at',
+        'pickup_expired_at',
     ];
 
     protected $casts = [
@@ -28,7 +30,9 @@ class borrowings extends Model
     'borrow_date' => 'datetime',
     'due_date' => 'datetime',
     'return_date' => 'datetime',
-];
+    'approved_at'=> 'datetime',
+    'pickup_expired_at' => 'datetime',
+    ];
 
     public function user()
     {

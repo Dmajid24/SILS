@@ -1,0 +1,20 @@
+[18-May-2026 07:32:02 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:32:02 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/humanita/public_html/library.humanitarian-ai.com/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/tests/TestCase.php on line 7
+[18-May-2026 07:32:02 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:32:02 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/humanita/public_html/library.humanitarian-ai.com/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/tests/TestCase.php on line 7
+[18-May-2026 07:32:06 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:32:06 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/humanita/public_html/library.humanitarian-ai.com/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/tests/TestCase.php on line 7
+[18-May-2026 07:32:06 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:32:06 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Foundation\Testing\TestCase" not found in /home/humanita/public_html/library.humanitarian-ai.com/tests/TestCase.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/tests/TestCase.php on line 7

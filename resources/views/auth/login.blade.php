@@ -133,6 +133,42 @@
                 Login
 
             </button>
+            
+            {{-- REGISTER LINK --}}
+                @if(Route::has('register'))
+                <div class="relative my-6">
+                
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-gray-200"></div>
+                    </div>
+                
+                    <div class="relative flex justify-center">
+                        <span class="bg-white px-4 text-xs text-gray-400">
+                            OR
+                        </span>
+                    </div>
+                
+                </div>
+                
+                <div class="text-center">
+                
+                    <p class="text-sm text-gray-500 mb-3">
+                        Don't have an account?
+
+                    </p>
+                
+                    <a href="{{ route('register') }}"
+                       class="inline-flex items-center justify-center w-full
+                              border border-indigo-200 text-indigo-600
+                              hover:bg-indigo-50
+                              rounded-xl py-3 font-semibold transition">
+                
+                        Register Now
+                
+                    </a>
+                
+                </div>
+                @endif
 
         </form>
 

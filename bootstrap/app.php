@@ -13,9 +13,6 @@ return Application::configure(basePath: dirname(__DIR__))
 
     ->withMiddleware(function (Middleware $middleware) {
 
-        $middleware->alias([
-            'phone.filled' => \App\Http\Middleware\EnsurePhoneFilled::class,
-        ]);
 
         // MASUKKAN KE WEB GROUP
         $middleware->web(append: [

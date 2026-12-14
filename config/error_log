@@ -1,0 +1,200 @@
+[18-May-2026 07:31:58 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:31:58 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:31:58 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/app.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/app.php on line 16
+[18-May-2026 07:31:58 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:31:58 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/cache.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/cache.php on line 18
+[18-May-2026 07:31:58 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/auth.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/auth.php on line 17
+[18-May-2026 07:31:58 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:31:58 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:31:58 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:31:58 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:31:58 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/database.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/database.php on line 19
+[18-May-2026 07:31:58 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/filesystems.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/filesystems.php on line 16
+[18-May-2026 07:31:59 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/mail.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/mail.php on line 17
+[18-May-2026 07:31:59 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/logging.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/logging.php on line 21
+[18-May-2026 07:31:59 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:31:59 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:31:59 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:31:59 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:31:59 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/app.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/app.php on line 16
+[18-May-2026 07:31:59 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:31:59 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/auth.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/auth.php on line 17
+[18-May-2026 07:31:59 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/database.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/database.php on line 19
+[18-May-2026 07:31:59 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/cache.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/cache.php on line 18
+[18-May-2026 07:31:59 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:31:59 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/session.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/session.php on line 21
+[18-May-2026 07:31:59 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/filesystems.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/filesystems.php on line 16
+[18-May-2026 07:31:59 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:31:59 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:31:59 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:31:59 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/logging.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/logging.php on line 21
+[18-May-2026 07:31:59 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/app.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/app.php on line 16
+[18-May-2026 07:31:59 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/mail.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/mail.php on line 17
+[18-May-2026 07:31:59 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:31:59 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:31:59 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:31:59 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/auth.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/auth.php on line 17
+[18-May-2026 07:31:59 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/cache.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/cache.php on line 18
+[18-May-2026 07:31:59 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:31:59 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/filesystems.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/filesystems.php on line 16
+[18-May-2026 07:31:59 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/queue.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/queue.php on line 16
+[18-May-2026 07:31:59 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:31:59 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:31:59 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/app.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/app.php on line 16
+[18-May-2026 07:31:59 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/auth.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/auth.php on line 17
+[18-May-2026 07:31:59 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:31:59 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:31:59 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:31:59 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/database.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/database.php on line 19
+[18-May-2026 07:31:59 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/cache.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/cache.php on line 18
+[18-May-2026 07:31:59 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/filesystems.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/filesystems.php on line 16
+[18-May-2026 07:31:59 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:31:59 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:31:59 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/logging.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/logging.php on line 21
+[18-May-2026 07:31:59 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/mail.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/mail.php on line 17
+[18-May-2026 07:31:59 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:31:59 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:31:59 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:31:59 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:31:59 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:31:59 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/database.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/database.php on line 19
+[18-May-2026 07:31:59 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/queue.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/queue.php on line 16
+[18-May-2026 07:31:59 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/logging.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/logging.php on line 21
+[18-May-2026 07:31:59 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/mail.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/mail.php on line 17
+[18-May-2026 07:31:59 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/session.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/session.php on line 21
+[18-May-2026 07:32:00 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:32:00 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:32:00 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/services.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/services.php on line 18
+[18-May-2026 07:32:00 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/session.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/session.php on line 21
+[18-May-2026 07:32:00 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:32:00 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:32:00 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/queue.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/queue.php on line 16
+[18-May-2026 07:32:00 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/services.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/services.php on line 18
+[18-May-2026 07:32:00 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:32:00 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:32:00 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/services.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/services.php on line 18
+[18-May-2026 07:32:00 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/queue.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/queue.php on line 16
+[18-May-2026 07:32:00 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:32:01 UTC] PHP Warning:  PHP Startup: session.gc_divisor must be greater than 0 in Unknown on line 0
+[18-May-2026 07:32:01 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/session.php:21
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/session.php on line 21
+[18-May-2026 07:32:01 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/humanita/public_html/library.humanitarian-ai.com/config/services.php:18
+Stack trace:
+#0 {main}
+  thrown in /home/humanita/public_html/library.humanitarian-ai.com/config/services.php on line 18

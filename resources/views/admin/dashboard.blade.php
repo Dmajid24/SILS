@@ -193,6 +193,8 @@
                 'borrowed'  => 'bg-green-100 text-green-700',
                 'rejected'  => 'bg-red-100 text-red-700',
                 'returned'  => 'bg-gray-100 text-gray-700',
+                'cancelled' => 'bg-red-100 text-red-700',
+                'late'      => 'bg-red-100 text-red-700',
                 default     => 'bg-gray-100 text-gray-700'
             };
         @endphp

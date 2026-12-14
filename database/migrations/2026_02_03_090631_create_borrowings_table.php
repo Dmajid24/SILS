@@ -29,7 +29,8 @@ return new class extends Migration
                 'borrowed',
                 'returned',
                 'late',
-                'rejected'
+                'rejected',
+                'cancelled'
             ])->default('requested');
             $table->timestamps();
         });

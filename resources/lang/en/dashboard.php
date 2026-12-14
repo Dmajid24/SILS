@@ -20,7 +20,8 @@ return [
 
     // Analytics
     'analytics_title' => 'Borrowing Analytics',
-
+    'alalytics_data'=> 'Borrow Requests',
+    
     // Quick Actions
     'quick_actions' => 'Quick Actions',
 
@@ -59,6 +60,8 @@ return [
         'borrowed' => 'Borrowed',
         'rejected' => 'Rejected',
         'returned' => 'Returned',
+        'cancelled' => 'Cancelled',
+        'late' => 'Late'
     ],
     'review' => [
         'total' => 'Total Reviews',

@@ -24,18 +24,32 @@ class ProfileController extends Controller
     /**
      * Update the user's profile information.
      */
-    public function update(ProfileUpdateRequest $request): RedirectResponse
-    {
-        $request->user()->fill($request->validated());
+public function update(ProfileUpdateRequest $request): RedirectResponse
+{
+    $user = $request->user();
 
-        if ($request->user()->isDirty('email')) {
-            $request->user()->email_verified_at = null;
+    $user->fill($request->validated());
+
+    if ($request->hasFile('photo')) {
+
+        if ($user->photo && \Storage::disk('public')->exists($user->photo)) {
+            \Storage::disk('public')->delete($user->photo);
         }
 
-        $request->user()->save();
+        $path = $request->file('photo')->store('profile', 'public');
 
-        return Redirect::route('profile.edit')->with('status', 'profile-updated');
+        $user->photo = $path;
     }
+
+    if ($user->isDirty('email')) {
+        $user->email_verified_at = null;
+    }
+
+    $user->save();
+
+    return Redirect::route('profile.edit')
+        ->with('status', 'profile-updated');
+}
 
     /**
      * Delete the user's account.

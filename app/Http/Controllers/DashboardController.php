@@ -3,10 +3,10 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\book;
+use App\Models\Book;
 use App\Models\User;
-use App\Models\information;
-use App\Models\borrowings;
+use App\Models\Information;
+use App\Models\Borrowings;
 use App\Models\School;
 use App\Models\Review;
 
@@ -101,6 +101,6 @@ class DashboardController extends Controller
     {
         $information = Information::findOrFail($id);
 
-        return view('user.detailInfo',compact('information'));
+        return view('user.information.detailInfo',compact('information'));
     }
 }

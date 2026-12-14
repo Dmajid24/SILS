@@ -4,52 +4,7 @@
 
 <div class="space-y-8 md:space-y-10">
 
-{{-- ================= PHONE ALERT ================= --}}
-@if(auth()->check() && auth()->user()->role !== 'admin' && empty(auth()->user()->phone))
-<div id="phoneAlert"
-     class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 p-[1px] shadow-lg">
 
-    <div class="bg-white rounded-3xl px-4 sm:px-5 md:px-6 py-5">
-
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-
-            <div class="flex items-start gap-4">
-
-                <div class="w-12 h-12 rounded-2xl bg-amber-100 flex items-center justify-center text-2xl shrink-0">
-                    📱
-                </div>
-
-                <div>
-                    <h3 class="text-base md:text-lg font-bold text-gray-800">
-                        {{ __('dashboard.alert_phone_title') }}
-                    </h3>
-
-                    <p class="text-sm text-gray-500 mt-1 leading-relaxed">
-                        {{ __('dashboard.alert_phone_msg') }}
-                    </p>
-                </div>
-
-            </div>
-
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-
-                <a href="{{ route('profile.edit') }}"
-                   class="px-5 py-2.5 bg-indigo-600 text-white rounded-xl shadow hover:bg-indigo-700 transition text-center">
-                    {{ __('dashboard.update_now') }}
-                </a>
-
-                <button onclick="document.getElementById('phoneAlert').remove()"
-                        class="h-11 sm:w-11 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-600 transition">
-                    ✕
-                </button>
-
-            </div>
-
-        </div>
-
-    </div>
-</div>
-@endif
 
 
 

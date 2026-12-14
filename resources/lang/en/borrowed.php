@@ -12,18 +12,21 @@ return [
     'history_title' => 'Borrowing History',
     'history_subtitle' => 'Books you have already returned',
     'back_to_borrowed' => 'Back to Borrowed',
-    'returned_at' => 'Returned at',
+    'at' => 'at',
     'no_history' => 'No borrowing history yet.',
     'detail_title' => 'Borrowing Detail',
     'back' => '← Back',
     'status_1'=>'Status',
+    'by'=>'by',
 
     'status' => [
         'requested' => 'Requested',
         'borrowed' => 'Borrowed',
         'returned' => 'Returned',   
         'rejected' => 'Rejected',
-        'approved' => 'Approved'
+        'approved' => 'Approved',
+        'late' => 'Late',
+        'cancelled' => 'Cancelled'
     ],
     'info' => [
         'borrow_date' => 'Borrow Date',

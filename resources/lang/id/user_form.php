@@ -10,7 +10,7 @@ return [
     'first_name' => 'Nama Depan',
     'last_name' => 'Nama Belakang',
     'email' => 'Email',
-    'password' => 'Password',
+    'password' => 'Kata Sandi',
     'role' => 'Role',
 
     // Role Options

@@ -55,11 +55,11 @@ class BookController extends Controller
             $q->latest()->take(5);
         }, 'reviews.user'])
         ->firstOrFail();
-        return view('user.detail', compact('book'));
+        return view('user.book.detail', compact('book'));
     }
 
     // UPDATE
-    public function edit(book $book){
+    public function edit(Book $book){
         $this->authorizeBook($book);
         return view('admin.book.edit',compact('book'));
     }

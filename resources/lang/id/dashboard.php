@@ -20,6 +20,9 @@ return [
 
     // Analytics
     'analytics_title' => 'Analitik Peminjaman',
+    'alalytics_data'=> 'Permintaan Peminjaman',
+    
+    
 
     // Quick Actions
     'quick_actions' => 'Aksi Cepat',
@@ -59,6 +62,8 @@ return [
         'borrowed' => 'Dipinjam',
         'rejected' => 'Ditolak',
         'returned' => 'Dikembalikan',
+        'cancelled'=> 'Dibatalkan',
+        'late'     => 'Terlambat Dikembalikan'
     ],
 
     'review' => [
